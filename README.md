@@ -1,4 +1,4 @@
-✿❀✿ **psyche & cycle** | **web**
+**Psyche & Cycle** | **web**
 
 ---
 
