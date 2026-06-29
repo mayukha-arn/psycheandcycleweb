@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psyche & Cycle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lavender-hero: #ddd8f0;
+      --lavender-card: #c8c2e8;
+      --lavender-light: #e8e5f5;
+      --purple-dark: #2d0a3e;
+      --purple-mid: #4a2060;
+      --purple-nav: #7b6fa0;
+      --purple-cta: #5c3d7a;
+      --plum-banner: #2a0a30;
+      --bg-light: #f5f4f9;
+      --bg-white: #ffffff;
+      --text-body: #4a4060;
+      --text-muted: #6b6080;
+      --divider: #8b7aaa;
+    }
+
+    body { font-family: 'Inter', sans-serif; color: var(--purple-dark); background: var(--bg-white); }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 48px;
+      background: var(--bg-white);
+      border-bottom: 1px solid #e5e0f0;
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--purple-dark); text-decoration: none; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--purple-dark); transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--purple-nav); }
+
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ===== HOME ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--lavender-hero) 0%, #ede9f8 60%, #f0eefb 100%);
+      min-height: 78vh;
+      display: flex; align-items: center;
+      padding: 80px 80px 80px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-content { max-width: 600px; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--purple-dark); margin-bottom: 20px;
+    }
+    .hero p { font-size: 1.05rem; line-height: 1.7; color: var(--text-body); margin-bottom: 36px; max-width: 480px; }
+    .btn-group { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-filled {
+      background: var(--purple-nav); color: #fff;
+      border: none; border-radius: 50px; padding: 14px 28px;
+      font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-filled:hover { background: var(--purple-cta); }
+    .btn-outline {
+      background: transparent; color: var(--purple-dark);
+      border: 1.5px solid var(--purple-dark); border-radius: 50px; padding: 13px 28px;
+      font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--purple-dark); color: #fff; }
+
+    /* Hero icons */
+    .hero-icons {
+      position: absolute; right: 10%; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0;
+    }
+    .hero-icon-flower { width: 100px; opacity: 0.75; }
+    .hero-icon-group { display: flex; align-items: flex-end; gap: -10px; }
+    .hero-icon-heart { width: 80px; opacity: 0.75; }
+    .hero-icon-moon { width: 110px; opacity: 0.6; margin-left: -20px; }
+
+    /* Banner */
+    .banner {
+      background: var(--plum-banner); color: #fff;
+      text-align: center; padding: 44px 32px;
+    }
+    .banner p { font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-weight: 400; line-height: 1.5; max-width: 800px; margin: 0 auto; }
+
+    /* What We Do */
+    .section { padding: 80px 80px; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; text-align: center; color: var(--purple-dark); margin-bottom: 12px; }
+    .section-divider { width: 64px; height: 3px; background: var(--divider); margin: 0 auto 56px; border-radius: 2px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .card {
+      background: var(--lavender-light); border-radius: 20px;
+      padding: 44px 32px; text-align: center;
+    }
+    .card-icon-wrap {
+      width: 60px; height: 60px; background: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .card-icon-wrap svg { width: 26px; height: 26px; stroke: var(--purple-dark); fill: none; stroke-width: 1.8; }
+    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--purple-dark); }
+    .card p { font-size: 0.9rem; line-height: 1.7; color: var(--text-body); }
+
+    /* Stat block */
+    .stat-block {
+      background: var(--bg-light); padding: 60px 80px;
+      border-left: 4px solid var(--purple-nav);
+    }
+    .stat-block h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 700; color: var(--purple-dark); }
+
+    /* Social section */
+    .social-section { padding: 60px 80px; text-align: center; background: var(--bg-white); }
+    .social-section h3 { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 36px; }
+    .social-icons { display: flex; justify-content: center; gap: 40px; }
+    .social-item { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; color: var(--text-body); font-size: 0.85rem; }
+    .social-circle {
+      width: 64px; height: 64px; background: #f0eef8;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .social-item:hover .social-circle { background: var(--lavender-card); }
+    .social-circle svg { width: 26px; height: 26px; stroke: var(--purple-mid); fill: none; stroke-width: 1.6; }
+
+    /* Footer */
+    footer {
+      background: var(--plum-banner); color: rgba(255,255,255,0.75);
+      padding: 44px 80px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .footer-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: rgba(255,255,255,0.6); }
+    .footer-links { display: flex; gap: 32px; }
+    .footer-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .footer-links a:hover { color: #fff; }
+
+    /* ===== OUR WORK ===== */
+    .page-header { padding: 72px 80px 48px; text-align: center; background: var(--bg-light); }
+    .page-header h1 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--purple-dark); margin-bottom: 12px; }
+    .page-header p { font-size: 1rem; line-height: 1.7; color: var(--text-body); max-width: 640px; margin: 0 auto; }
+
+    .work-items { padding: 0 80px 80px; background: var(--bg-light); }
+    .work-item {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: center; padding: 72px 0;
+      border-bottom: 1px solid #ddd8ef;
+    }
+    .work-item:last-child { border-bottom: none; }
+    .work-item.reverse { direction: rtl; }
+    .work-item.reverse > * { direction: ltr; }
+    .work-img {
+      background: var(--lavender-card);
+      border-radius: 24px; aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 2.5rem; font-style: italic;
+      color: rgba(100,80,140,0.35); font-weight: 700; position: relative; overflow: hidden;
+    }
+    .work-img.has-content { background: var(--lavender-light); }
+    .spotify-mock {
+      background: #1a1a1a; border-radius: 12px; padding: 20px 24px;
+      width: 85%; color: #fff; font-size: 0.85rem;
+    }
+    .spotify-mock-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .spotify-album { display: flex; gap: 14px; align-items: center; }
+    .spotify-thumb {
+      width: 60px; height: 60px; border-radius: 8px;
+      background: linear-gradient(135deg, #e8b4c8, #c490b0);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 0.6rem; color: rgba(255,255,255,0.8); text-align: center; padding: 6px;
+    }
+    .spotify-info .title { font-weight: 600; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+    .spotify-info .sub { color: #aaa; font-size: 0.78rem; margin-top: 2px; }
+    .spotify-save { color: #aaa; font-size: 0.82rem; display: flex; align-items: center; gap: 6px; }
+    .spotify-save svg { width: 16px; height: 16px; stroke: #aaa; fill: none; }
+    .spotify-progress { height: 3px; background: #333; border-radius: 2px; margin: 10px 0 4px; }
+    .spotify-progress-fill { height: 100%; background: #aaa; border-radius: 2px; width: 35%; }
+    .spotify-time { display: flex; justify-content: space-between; color: #888; font-size: 0.72rem; }
+    .work-text h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 16px; }
+    .work-text p { font-size: 0.95rem; line-height: 1.8; color: var(--text-body); }
+
+    /* ===== UNDERRESEARCHED ===== */
+    .disorders-page { padding: 72px 80px; background: var(--bg-light); }
+    .disorders-page h1 { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 900; color: var(--purple-dark); text-align: center; margin-bottom: 12px; }
+    .disorders-page .sub { text-align: center; color: var(--text-body); max-width: 600px; margin: 0 auto 60px; line-height: 1.7; }
+    .disorder-card {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(80,40,120,0.08);
+      max-width: 860px; margin: 0 auto;
+    }
+    .disorder-card-top { background: var(--lavender-light); height: 100px; }
+    .disorder-card-body { padding: 32px 40px 40px; }
+    .focus-tag {
+      display: inline-block; background: var(--purple-dark); color: #fff;
+      border-radius: 50px; padding: 6px 18px; font-size: 0.8rem;
+      margin-top: -20px; position: relative; z-index: 1; margin-bottom: 24px;
+    }
+    .disorder-card h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 20px; }
+    .disorder-card p { font-size: 0.95rem; line-height: 1.8; color: var(--text-body); margin-bottom: 16px; }
+    .resource-box {
+      background: var(--bg-light); border-radius: 12px; padding: 24px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 24px;
+    }
+    .resource-box .resource-text strong { display: block; font-size: 0.9rem; color: var(--purple-dark); margin-bottom: 4px; }
+    .resource-box .resource-text span { font-size: 0.85rem; color: var(--text-body); }
+    .btn-resource {
+      background: var(--purple-cta); color: #fff; border: none; border-radius: 50px;
+      padding: 10px 22px; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+      display: flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .btn-resource:hover { background: var(--purple-dark); }
+
+    /* ===== ABOUT ===== */
+    .about-page { padding: 72px 80px; background: var(--bg-light); }
+    .about-page h1 { font-family: 'Playfair Display', serif; font-size: 2.6rem; font-weight: 900; color: var(--purple-dark); text-align: center; margin-bottom: 12px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 360px; gap: 60px; margin-top: 56px; }
+    .about-left h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 20px; }
+    .mission-quote {
+      border-left: 4px solid var(--lavender-card); padding: 16px 20px;
+      background: rgba(200,194,232,0.15); border-radius: 0 8px 8px 0;
+      margin-bottom: 28px;
+    }
+    .mission-quote p { font-size: 0.95rem; line-height: 1.7; color: var(--text-body); }
+    .about-left .body-text { font-size: 0.95rem; line-height: 1.8; color: var(--text-body); margin-bottom: 16px; }
+    .contact-card { background: var(--lavender-light); border-radius: 20px; padding: 36px 32px; }
+    .contact-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--purple-dark); margin-bottom: 28px; }
+    .contact-row { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid rgba(120,100,180,0.2); }
+    .contact-row:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .contact-icon { width: 36px; height: 36px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .contact-icon svg { width: 16px; height: 16px; stroke: var(--purple-mid); fill: none; stroke-width: 1.8; }
+    .contact-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple-mid); font-weight: 600; margin-bottom: 4px; }
+    .contact-value { font-size: 0.9rem; color: var(--purple-dark); }
+    .follow-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--purple-mid); font-weight: 600; text-align: center; margin-top: 28px; margin-bottom: 16px; padding-top: 24px; border-top: 1px solid rgba(120,100,180,0.2); }
+    .follow-icons { display: flex; justify-content: center; gap: 16px; }
+    .follow-icon { width: 44px; height: 44px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .follow-icon svg { width: 20px; height: 20px; stroke: var(--purple-mid); fill: none; stroke-width: 1.6; }
+
+    /* ===== BLOG ===== */
+    .blog-page {
+      min-height: 70vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: var(--bg-light); padding: 80px;
+    }
+    .blog-icon-wrap {
+      width: 72px; height: 72px; background: var(--lavender-light); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 28px;
+    }
+    .blog-icon-wrap svg { width: 32px; height: 32px; stroke: var(--purple-mid); fill: none; stroke-width: 1.6; }
+    .blog-page h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: var(--purple-dark); margin-bottom: 16px; }
+    .blog-page .blog-sub { font-size: 1rem; line-height: 1.7; color: var(--text-body); text-align: center; max-width: 560px; margin-bottom: 40px; }
+    .blog-signup-box {
+      background: #fff; border-radius: 20px; padding: 36px 40px;
+      text-align: center; max-width: 560px; width: 100%;
+      box-shadow: 0 4px 24px rgba(80,40,120,0.08);
+    }
+    .blog-signup-box h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--purple-dark); margin-bottom: 8px; }
+    .blog-signup-box p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px; }
+    .email-row { display: flex; gap: 10px; }
+    .email-row input {
+      flex: 1; padding: 12px 18px; border: 1.5px solid #ddd; border-radius: 10px;
+      font-size: 0.9rem; color: var(--purple-dark); outline: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .email-row input:focus { border-color: var(--purple-nav); }
+    .email-row button {
+      background: var(--purple-nav); color: #fff; border: none; border-radius: 10px;
+      padding: 12px 22px; font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    }
+    .email-row button:hover { background: var(--purple-cta); }
+    .no-spam { font-size: 0.8rem; color: var(--text-muted); margin-top: 12px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 16px; }
+      .hero { padding: 60px 24px; }
+      .hero-icons { display: none; }
+      .section { padding: 56px 24px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .stat-block { padding: 48px 24px; }
+      .social-section { padding: 48px 24px; }
+      footer { flex-direction: column; gap: 20px; padding: 36px 24px; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+      .page-header { padding: 48px 24px 32px; }
+      .work-items { padding: 0 24px 56px; }
+      .work-item { grid-template-columns: 1fr; gap: 32px; }
+      .work-item.reverse { direction: ltr; }
+      .disorders-page, .about-page, .blog-page { padding: 48px 24px; }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">Psyche & Cycle</a>
+  <ul class="nav-links">
+    <li><a href="#" id="nav-home" class="active" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" id="nav-work" onclick="showPage('work')">Our Work</a></li>
+    <li><a href="#" id="nav-disorders" onclick="showPage('disorders')">Underresearched Disorders</a></li>
+    <li><a href="#" id="nav-about" onclick="showPage('about')">About</a></li>
+    <li><a href="#" id="nav-blog" onclick="showPage('blog')">Blog</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Where the Mind<br>Meets the Cycle</h1>
+      <p>A safe space for education, community, and advocacy around menstrual and mental health.</p>
+      <div class="btn-group">
+        <button class="btn-filled" onclick="showPage('disorders')">Learn More</button>
+        <button class="btn-outline" onclick="showPage('about')">Get Involved</button>
+      </div>
+    </div>
+    <div class="hero-icons">
+      <!-- Flower SVG -->
+      <svg class="hero-icon-flower" viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="35" r="12" stroke="#7b6fa0" stroke-width="2.5"/>
+        <circle cx="50" cy="13" r="10" stroke="#7b6fa0" stroke-width="2.5"/>
+        <circle cx="50" cy="57" r="10" stroke="#7b6fa0" stroke-width="2.5"/>
+        <circle cx="29" cy="24" r="10" stroke="#7b6fa0" stroke-width="2.5"/>
+        <circle cx="71" cy="24" r="10" stroke="#7b6fa0" stroke-width="2.5"/>
+        <circle cx="29" cy="46" r="10" stroke="#7b6fa0" stroke-width="2.5"/>
+        <circle cx="71" cy="46" r="10" stroke="#7b6fa0" stroke-width="2.5"/>
+        <line x1="50" y1="65" x2="50" y2="110" stroke="#7b6fa0" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M50 90 Q35 80 30 70" stroke="#7b6fa0" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <!-- Heart + Moon group -->
+      <div class="hero-icon-group">
+        <svg class="hero-icon-heart" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M45 70 C20 50 10 35 20 22 C28 12 40 15 45 25 C50 15 62 12 70 22 C80 35 70 50 45 70Z" stroke="#3d0a4e" stroke-width="2.5" fill="none"/>
+          <path d="M38 48 C34 42 32 36 36 32" stroke="#3d0a4e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <svg class="hero-icon-moon" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 60 A40 40 0 1 1 60 20 A30 30 0 0 0 90 60Z" stroke="#8a7ec0" stroke-width="2.5" fill="none"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="banner">
+    <p>Affecting 3+ million women in the US — yet rarely discussed. We're changing that.</p>
+  </div>
+
+  <section class="section" style="background: var(--bg-white);">
+    <h2 class="section-title">What We Do</h2>
+    <div class="section-divider"></div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <h3>Mental Health Education</h3>
+        <p>Providing research-backed resources and open discussions to destigmatize the emotional impact of hormonal fluctuations.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Community & Safe Space</h3>
+        <p>Fostering a supportive, student-led environment where shared experiences transform isolation into connection.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Menstrual Rights Advocacy</h3>
+        <p>Fighting period poverty and advocating for systemic changes to improve access to menstrual health care for everyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="stat-block">
+    <h2>1 in 4 students experience period poverty</h2>
+  </div>
+
+  <div class="social-section">
+    <h3>Join the Conversation</h3>
+    <div class="social-icons">
+      <a href="#" class="social-item">
+        <div class="social-circle">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        @psycheandcycle
+      </a>
+      <a href="#" class="social-item">
+        <div class="social-circle">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12a4 4 0 0 1 8 0c0 2.5-1.5 4.5-4 6-2.5-1.5-4-3.5-4-6z"/><line x1="12" y1="8" x2="12" y2="8.01"/></svg>
+        </div>
+        Podcast
+      </a>
+      <a href="#" class="social-item">
+        <div class="social-circle">
+          <svg viewBox="0 0 24 24"><path d="M12 2l1.5 4.5L18 8l-3.5 3.5 1 4.5L12 14l-3.5 2 1-4.5L6 8l4.5-1.5z"/></svg>
+        </div>
+        Links
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-tagline">Mind, Body, Cycle.</span>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('blog')">Blog</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== OUR WORK ===== -->
+<div id="page-work" class="page">
+  <div class="page-header">
+    <h1>Our Work</h1>
+    <div class="section-divider" style="margin:16px auto 20px;"></div>
+    <p>To spread Psyche & Cycle's mission, we have organized a multitude of events to bring more awareness to women's health as a whole.</p>
+  </div>
+
+  <div class="work-items">
+
+    <div class="work-item">
+      <div class="work-img">P&C</div>
+      <div class="work-text">
+        <h3>Period Product Drive</h3>
+        <p>We collected 200+ menstrual products and partnered with 'I Support the Girls' to distribute them to those in need across our local community, combating period poverty directly.</p>
+      </div>
+    </div>
+
+    <div class="work-item reverse">
+      <div class="work-img">P&C</div>
+      <div class="work-text">
+        <h3>PA HOSA State Conference</h3>
+        <p>Awarded 1st place in Mental Health Promotion among 3,000+ students statewide for our comprehensive campaign linking menstrual and mental health awareness.</p>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="work-img">P&C</div>
+      <div class="work-text">
+        <h3>HOSA International Conference</h3>
+        <p>Represented our state in Houston, TX, placing 5th among 85 international teams in Mental Health Promotion, presenting our research and community impact.</p>
+      </div>
+    </div>
+
+    <div class="work-item reverse">
+      <div class="work-img">P&C</div>
+      <div class="work-text">
+        <h3>The Sticky Note Project</h3>
+        <p>During Mental Health Awareness Month, we organized a school-wide initiative distributing hundreds of uplifting, hand-written messages to create a culture of support.</p>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="work-img has-content">
+        <div class="spotify-mock">
+          <div class="spotify-mock-top">
+            <div class="spotify-album">
+              <div class="spotify-thumb">PSYCHE & CYCLE</div>
+              <div class="spotify-info">
+                <div class="title">Psyche and Cycle Pitt...</div>
+                <div class="sub">Feb 24 · Psyche and Cycle</div>
+              </div>
+            </div>
+            <svg viewBox="0 0 24 24" width="22" fill="#1db954" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" fill="#1db954"/><path d="M8 6.82v10.36c0 .79.87 1.27 1.54.84l8.14-5.18a1 1 0 0 0 0-1.69L9.54 5.98A1 1 0 0 0 8 6.82z" fill="white"/></svg>
+          </div>
+          <div class="spotify-save">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Save on Spotify
+          </div>
+          <div class="spotify-progress"><div class="spotify-progress-fill"></div></div>
+          <div class="spotify-time"><span>18:20</span><span>51:45</span></div>
+        </div>
+      </div>
+      <div class="work-text">
+        <h3>The Psyche & Cycle Podcast</h3>
+        <p>A Spotify show featuring interviews with healthcare professionals, community stories, and open discussions about the realities of living with menstrual and mental health challenges.</p>
+      </div>
+    </div>
+
+    <div class="work-item reverse">
+      <div class="work-img">P&C</div>
+      <div class="work-text">
+        <h3>PMDD Informational Sessions & Research Study</h3>
+        <p>Hosted 3 educational sessions detailing the realities of Premenstrual Dysphoric Disorder, accompanied by pre/post surveys to measure community awareness and stigma reduction.</p>
+      </div>
+    </div>
+
+    <div class="work-item">
+      <div class="work-img">P&C</div>
+      <div class="work-text">
+        <h3>The Psyche & Cycle Playlist</h3>
+        <p>A curated Spotify playlist specifically designed to provide comfort, calm, and emotional support during the luteal phase of the menstrual cycle.</p>
+      </div>
+    </div>
+
+    <div class="work-item reverse">
+      <div class="work-img">P&C</div>
+      <div class="work-text">
+        <h3>Yoga for Menstrual Cramping Relief</h3>
+        <p>Organized a therapeutic group yoga session in collaboration with Ms. Chagnon, focusing on gentle stretches and breathwork to alleviate physical discomfort.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span class="footer-tagline">Mind, Body, Cycle.</span>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('blog')">Blog</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== UNDERRESEARCHED DISORDERS ===== -->
+<div id="page-disorders" class="page">
+  <div class="disorders-page">
+    <h1>Underresearched Disorders</h1>
+    <div class="section-divider" style="margin:16px auto 20px;"></div>
+    <p class="sub">Shedding light on conditions that severely impact quality of life but remain critically under-discussed and under-funded in medical research.</p>
+
+    <div class="disorder-card">
+      <div class="disorder-card-top"></div>
+      <div class="disorder-card-body">
+        <span class="focus-tag">Focus Area</span>
+        <h2>Premenstrual Dysphoric Disorder (PMDD)</h2>
+        <p>Premenstrual Dysphoric Disorder (PMDD) affects approximately 3-8% of people who menstruate.</p>
+        <p>Unlike typical PMS, PMDD is a severe, chronic condition characterized by significant emotional and physical symptoms that occur during the luteal phase of the menstrual cycle (the week or two before menstruation). These symptoms are severe enough to interfere with daily life, relationships, and work or school.</p>
+        <p>Despite its severity and prevalence, PMDD remains under-diagnosed. Many sufferers wait years for an accurate diagnosis, often being misdiagnosed with bipolar disorder or generalized depression, because the cyclical nature of their symptoms goes unrecognized.</p>
+        <div class="resource-box">
+          <div class="resource-text">
+            <strong>Need more information or support?</strong>
+            <span>The International Association for Premenstrual Disorders (IAPMD) provides comprehensive resources, peer support, and clinical guidance.</span>
+          </div>
+          <a href="https://iapmd.org" target="_blank" class="btn-resource">
+            Visit IAPMD.org
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-tagline">Mind, Body, Cycle.</span>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('blog')">Blog</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div id="page-about" class="page">
+  <div class="about-page">
+    <h1>About Us</h1>
+    <div class="section-divider" style="margin:16px auto 0;"></div>
+
+    <div class="about-grid">
+      <div class="about-left">
+        <h2>Our Mission</h2>
+        <div class="mission-quote">
+          <p>"The purpose of this club is primarily to promote education on the relationship between mental health and the menstrual cycle."</p>
+        </div>
+        <p class="body-text">Psyche & Cycle was founded by students who recognized a glaring gap in how we talk about health. We found that mental health and menstrual health were often treated as entirely separate spheres, despite their deep, profound biological connection.</p>
+        <p class="body-text">We are a student-led advocacy organization dedicated to dismantling the stigma surrounding both periods and mental illness. Through education, community building, and direct advocacy, we aim to empower individuals to understand their bodies and minds holistically.</p>
+        <p class="body-text">Whether it's organizing school-wide product drives, presenting at international health conferences, or simply providing a safe room for honest conversation, we believe that informed communities are healthier communities. We envision a future where systemic barriers to menstrual care are eradicated, and where emotional well-being is prioritized alongside physical health.</p>
+      </div>
+
+      <div>
+        <div class="contact-card">
+          <h3>Get in Touch</h3>
+
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Address</div>
+              <div class="contact-value">156-182 Warren St<br>Newark, NJ 07103</div>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">laasyap11@gmail.com</div>
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.64 3.37 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value">412-557-2444</div>
+            </div>
+          </div>
+
+          <div class="follow-label">Follow Our Journey</div>
+          <div class="follow-icons">
+            <div class="follow-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <div class="follow-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12a4 4 0 0 1 8 0c0 2.5-1.5 4.5-4 6-2.5-1.5-4-3.5-4-6z"/></svg>
+            </div>
+            <div class="follow-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2l1.5 4.5L18 8l-3.5 3.5 1 4.5L12 14l-3.5 2 1-4.5L6 8l4.5-1.5z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-tagline">Mind, Body, Cycle.</span>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('blog')">Blog</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== BLOG ===== -->
+<div id="page-blog" class="page">
+  <div class="blog-page">
+    <div class="blog-icon-wrap">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    </div>
+    <h2>Coming Soon</h2>
+    <p class="blog-sub">Stories, research, and reflections from our team. We're currently curating a collection of thoughtful pieces exploring the intersection of mental and menstrual health.</p>
+
+    <div class="blog-signup-box">
+      <h3>Be the first to read</h3>
+      <p>Join our newsletter to get notified when our first editorial drops.</p>
+      <div class="email-row">
+        <input type="email" placeholder="Your email address" />
+        <button>Subscribe</button>
+      </div>
+      <p class="no-spam">We respect your inbox. No spam, ever.</p>
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-tagline">Mind, Body, Cycle.</span>
+    <div class="footer-links">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('blog')">Blog</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo(0, 0);
+    return false;
+  }
+</script>
+
+</body>
+</html>
